@@ -1,0 +1,10 @@
+part_number 3
+part_center
+0 0 0
+0 0 0
+0 0 0
+part_velocity
+-0.48818 0.872743 0
+-0.471335 -0.881954 0
+1 0 0
+face_ids 0

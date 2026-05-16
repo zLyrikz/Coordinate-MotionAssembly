@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\ccb1ae0b385256969a2a7d1c1a80a1da\glad-download-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\c731ecd41daa10eca94f062fcaaaabac\glad-download-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\aacc08518de245d999ef2b3084101cfb\glad-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glad\CMakeFiles\glad-download" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{ED70FAA6-8A2D-357C-8D07-34DF9F66639C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

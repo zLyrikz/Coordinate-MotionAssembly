@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\a6baa0b60872a696f3534f484e15ee0e\stb-download-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\95cf7c56978d5b8431d2534c53835e52\stb-download-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\1fdc78a58dad5dde01d4eb981d7c037d\stb-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\stb\CMakeFiles\stb-download" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{127BA5B4-DF08-38C9-A648-C060D20198AB}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

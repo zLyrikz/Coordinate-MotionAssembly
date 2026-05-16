@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\glfw\CMakeFiles\53bf7d45440a03db060b5f68e6a9d727\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{5CD97382-D594-340F-8BDC-DF3A6539347B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

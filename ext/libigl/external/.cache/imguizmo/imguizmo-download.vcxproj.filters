@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\7b40edb9e4b1d99e382faec6f2f76c0e\imguizmo-download-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\138c09dbc61802a8d6241c1e2b119c62\imguizmo-download-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\9a399147212825e9c22437e803635564\imguizmo-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="F:\yukun\project\Non-sequentialAssembly\SourceCode\OpenSource\ext\libigl\external\.cache\imguizmo\CMakeFiles\imguizmo-download" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{8181FDFA-73CE-34DB-B731-284FDC673DFA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

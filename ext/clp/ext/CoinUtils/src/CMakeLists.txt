@@ -1,0 +1,16 @@
+
+file(
+	GLOB
+	COINUTILS_HEADER
+	*.hpp
+	*.h
+)
+file(
+	GLOB
+	COINUTILS_CPP
+	*.cpp
+)
+
+
+ADD_LIBRARY(CoinUtils STATIC ${COINUTILS_HEADER} ${COINUTILS_CPP})
+INSTALL(TARGETS CoinUtils DESTINATION lib)

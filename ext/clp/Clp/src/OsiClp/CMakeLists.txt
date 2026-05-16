@@ -1,0 +1,13 @@
+file(
+	GLOB_RECURSE
+	OSI_HEADERS
+	*.hpp
+	*.h
+)
+file(
+	GLOB_RECURSE
+	OSI_SRCS
+	*.cpp
+)
+ADD_LIBRARY(OsiClpSolver STATIC ${OSI_HEADERS} ${OSI_SRCS})
+INSTALL(TARGETS OsiClpSolver DESTINATION lib)

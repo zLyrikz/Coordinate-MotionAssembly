@@ -1,0 +1,54 @@
+# tex files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build folder
+**/build_privite
+**/build
+**/cmake-build-debug
+**/cmake-build-release
+**/.idea
+**/.vscode
+**/bin
+
+# Local dependency package. Keep only the README tracked.
+local/*
+!local/README.md
+
+*.DS_Store
