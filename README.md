@@ -75,15 +75,9 @@ Third-party dependencies are licensed under their own licenses.
 
 Run the GUI after a successful build:
 
-```powershell
-.\bin\Release\coordmotion_gui.exe
-```
-
 For a quick walkthrough of the basic workflow:
 
-<video src="resources/basic_usage.mp4" controls width="100%">
-  Your browser does not support the video tag. Download the video: <a href="resources/basic_usage.mp4">basic_usage.mp4</a>.
-</video>
+[![Basic usage walkthrough](resources/basic_usage_preview.jpg)](resources/basic_usage.mp4)
 
 In the **Design** panel, the exposed decomposition parameters are:
 
