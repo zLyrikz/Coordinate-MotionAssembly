@@ -18,13 +18,12 @@
   <a href="resources/Paper.pdf">
     <img src='https://img.shields.io/badge/Paper-PDF-red?style=flat-square' alt='Paper PDF' style="vertical-align: middle;">
   </a>
-  TODO
-  <a href="TODO" style="padding-left: 0.5rem;">
+  <a href="https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-CoordinateMotion/index.html" style="padding-left: 0.5rem;">
     <img src='https://img.shields.io/badge/Project-Page-blue?style=flat-square' alt='Project Page' style="vertical-align: middle;">
   </a>
 </p>
 
-This repository accompanies the SIGGRAPH 2026 paper [Computational Design of Coordinate-Motion Assemblies](resources/Paper.pdf). TODO It provides the source code, build instructions, and dependency notes for reproducing and experimenting with the computational design pipeline introduced in the paper.
+This repository accompanies the SIGGRAPH 2026 paper [Computational Design of Coordinate-Motion Assemblies](https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-CoordinateMotion/index.html). It provides the source code, build instructions, and dependency notes for reproducing and experimenting with the computational design pipeline introduced in the paper.
 
 # How to build
 
@@ -73,11 +72,11 @@ Third-party dependencies are licensed under their own licenses.
 
 # How to use
 
-Run the GUI after a successful build:
+Run the GUI after a successful build.
 
-For a quick walkthrough of the basic workflow:
+Please check the video below for a quick walkthrough of the basic workflow:
 
-[![Basic usage walkthrough](resources/basic_usage_preview.jpg)](resources/basic_usage.mp4)
+[![Basic usage walkthrough](resources/basic_usage_preview.jpg)](https://github.com/user-attachments/assets/f7915908-1c6d-4bcf-8417-532adf07db2a)
 
 In the **Design** panel, the exposed decomposition parameters are:
 
