@@ -10,11 +10,15 @@ option(COORDMOTION_BUILD_GUI "Build the Windows GUI application" ON)
 option(COORDMOTION_BUILD_CLI "Build command line tools" OFF)
 option(COORDMOTION_BUILD_EXPERIMENTS "Build legacy/internal experiments" OFF)
 option(COORDMOTION_BUILD_TESTS "Build tests" OFF)
+option(COORDMOTION_COPY_RUNTIME_DLLS "Copy third-party runtime DLLs next to the Windows executable" ON)
+option(COORDMOTION_COPY_MSVC_RUNTIME_DLLS "Copy Microsoft Visual C++ runtime DLLs next to the executable. Keep OFF for source builds; install the VC Redistributable instead." OFF)
 
 set(COORDMOTION_LOCAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/local" CACHE PATH
     "Local dependency directory. The release dependency zip should be extracted here.")
 set(COORDMOTION_ALGLIB_ROOT "" CACHE PATH
     "Optional ALGLIB package root override. The default dependency package provides local/src/alglib.")
+set(COORDMOTION_EXTRA_RUNTIME_DLLS "" CACHE STRING
+    "Optional semicolon-separated list of extra runtime DLLs to copy next to the executable.")
 
 set(CMAKE_MODULE_PATH
     ${CMAKE_MODULE_PATH}
@@ -171,26 +175,96 @@ if(COORDMOTION_BUILD_GUI)
         coordmotion_core
         coordmotion_render)
 
-    set(COORDMOTION_RUNTIME_DLLS
-        "${COORDMOTION_LOCAL_DIR}/packages/embree3/install/bin/embree3.dll"
-        "${COORDMOTION_LOCAL_DIR}/packages/embree3/install/bin/msvcp140.dll"
-        "${COORDMOTION_LOCAL_DIR}/packages/embree3/install/bin/vcruntime140.dll"
-        "${COORDMOTION_LOCAL_DIR}/packages/embree3/install/bin/vcruntime140_1.dll"
-        "${COORDMOTION_LOCAL_DIR}/vcpkg_installed/x64-windows/bin/gmp-10.dll"
-        "${COORDMOTION_LOCAL_DIR}/vcpkg_installed/x64-windows/bin/mpfr-6.dll"
-        "${COORDMOTION_LOCAL_DIR}/vcpkg_installed/x64-windows/bin/tbb12.dll"
-        "${COORDMOTION_LOCAL_DIR}/vcpkg_installed/x64-windows/bin/tbbmalloc.dll"
-        "${COORDMOTION_LOCAL_DIR}/vcpkg_installed/x64-windows/bin/tbbmalloc_proxy.dll")
+    if(WIN32 AND COORDMOTION_COPY_RUNTIME_DLLS)
+        set(COORDMOTION_RUNTIME_DLL_SEARCH_DIRS
+            "${COORDMOTION_LOCAL_DIR}/vcpkg_installed/x64-windows/bin"
+            "${COORDMOTION_LOCAL_DIR}/packages/vcpkg_installed/x64-windows/bin"
+            "${COORDMOTION_LOCAL_DIR}/packages/embree3/install/bin")
 
-    foreach(_runtime_dll IN LISTS COORDMOTION_RUNTIME_DLLS)
-        if(EXISTS "${_runtime_dll}")
-            add_custom_command(TARGET coordmotion_gui POST_BUILD
-                COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-                    "${_runtime_dll}"
-                    "$<TARGET_FILE_DIR:coordmotion_gui>"
-                VERBATIM)
+        set(COORDMOTION_REQUIRED_RUNTIME_DLL_NAMES
+            embree3.dll
+            gmp-10.dll
+            mpfr-6.dll
+            tbb12.dll)
+
+        set(COORDMOTION_OPTIONAL_RUNTIME_DLL_NAMES
+            tbbmalloc.dll
+            tbbmalloc_proxy.dll)
+
+        set(COORDMOTION_MSVC_RUNTIME_DLL_NAMES
+            concrt140.dll
+            msvcp140.dll
+            msvcp140_1.dll
+            vcomp140.dll
+            vcruntime140.dll
+            vcruntime140_1.dll)
+
+        set(COORDMOTION_RUNTIME_DLLS)
+        foreach(_runtime_name IN LISTS COORDMOTION_REQUIRED_RUNTIME_DLL_NAMES)
+            set(_runtime_dll "")
+            foreach(_runtime_dir IN LISTS COORDMOTION_RUNTIME_DLL_SEARCH_DIRS)
+                if(EXISTS "${_runtime_dir}/${_runtime_name}")
+                    set(_runtime_dll "${_runtime_dir}/${_runtime_name}")
+                    break()
+                endif()
+            endforeach()
+
+            if(_runtime_dll)
+                list(APPEND COORDMOTION_RUNTIME_DLLS "${_runtime_dll}")
+            elseif(COORDMOTION_USE_LOCAL_DEPS)
+                message(WARNING
+                    "Runtime DLL ${_runtime_name} was not found in the local dependency package. "
+                    "The executable may still run if the DLL is available on PATH.")
+            endif()
+        endforeach()
+
+        foreach(_runtime_name IN LISTS COORDMOTION_OPTIONAL_RUNTIME_DLL_NAMES)
+            foreach(_runtime_dir IN LISTS COORDMOTION_RUNTIME_DLL_SEARCH_DIRS)
+                if(EXISTS "${_runtime_dir}/${_runtime_name}")
+                    list(APPEND COORDMOTION_RUNTIME_DLLS "${_runtime_dir}/${_runtime_name}")
+                    break()
+                endif()
+            endforeach()
+        endforeach()
+
+        foreach(_runtime_dll IN LISTS COORDMOTION_EXTRA_RUNTIME_DLLS)
+            if(EXISTS "${_runtime_dll}")
+                list(APPEND COORDMOTION_RUNTIME_DLLS "${_runtime_dll}")
+            else()
+                message(WARNING "Extra runtime DLL does not exist and will be skipped: ${_runtime_dll}")
+            endif()
+        endforeach()
+
+        if(COORDMOTION_RUNTIME_DLLS)
+            list(REMOVE_DUPLICATES COORDMOTION_RUNTIME_DLLS)
         endif()
-    endforeach()
+
+        foreach(_runtime_dll IN LISTS COORDMOTION_RUNTIME_DLLS)
+            get_filename_component(_runtime_name "${_runtime_dll}" NAME)
+            string(TOLOWER "${_runtime_name}" _runtime_name_lower)
+            if(_runtime_name_lower IN_LIST COORDMOTION_MSVC_RUNTIME_DLL_NAMES AND NOT COORDMOTION_COPY_MSVC_RUNTIME_DLLS)
+                message(STATUS "Skipping Microsoft runtime DLL from dependency package: ${_runtime_dll}")
+            else()
+                add_custom_command(TARGET coordmotion_gui POST_BUILD
+                    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                        "${_runtime_dll}"
+                        "$<TARGET_FILE_DIR:coordmotion_gui>"
+                    VERBATIM)
+            endif()
+        endforeach()
+
+        if(MSVC AND NOT COORDMOTION_COPY_MSVC_RUNTIME_DLLS)
+            message(STATUS
+                "MSVC runtime DLLs will not be bundled. Install the Microsoft Visual C++ "
+                "Redistributable on target machines; stale copies will be removed from the output directory.")
+            foreach(_msvc_runtime_name IN LISTS COORDMOTION_MSVC_RUNTIME_DLL_NAMES)
+                add_custom_command(TARGET coordmotion_gui POST_BUILD
+                    COMMAND "${CMAKE_COMMAND}" -E remove -f
+                        "$<TARGET_FILE_DIR:coordmotion_gui>/${_msvc_runtime_name}"
+                    VERBATIM)
+            endforeach()
+        endif()
+    endif()
 endif()
 
 if(COORDMOTION_BUILD_CLI)

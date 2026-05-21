@@ -27,23 +27,31 @@ This repository accompanies the SIGGRAPH 2026 paper [Computational Design of Coo
 
 # How to build
 
-This release is currently tested on **Windows x64** with **Visual Studio 2022** and **CMake**.
+This release is tested on **Windows x64** with **Visual Studio 2022** and **CMake**.
 
-Install Visual Studio 2022 with **Desktop development with C++**, and run the following commands from the repository root.
+## 1. Install tools
 
-## 1. Download Dependencies
+Install:
 
-Download the dependency package from the release page:
+- Visual Studio 2022 with **Desktop development with C++**
+- Microsoft Visual C++ Redistributable 2015-2022 x64
+- CMake
+
+## 2. Prepare dependencies
+
+Download `coordmotion-deps-windows-x64.zip` from the release page and extract it into the repository root. After extraction, the repository should contain:
 
 ```text
-coordmotion-deps-windows-x64.zip
+local/
+  vcpkg_installed/x64-windows/   # optional combined package prefix
+  packages/
+    embree3/install/
+  src/alglib/
 ```
 
-Extract it into the repository root, so that the `local/` folder sits next to `CMakeLists.txt`. The project searches `local/` first for the prebuilt Windows packages. You do **not** need a global vcpkg installation. CMake is configured to use these local copies only. No extra download needed.
+## 3. Configure
 
-## 2. Configure
-
-For Visual Studio 2022:
+Run from the repository root:
 
 ```powershell
 cmake -S . -B build/win-release -G "Visual Studio 17 2022" -A x64 `
@@ -51,19 +59,19 @@ cmake -S . -B build/win-release -G "Visual Studio 17 2022" -A x64 `
   -DCOORDMOTION_BUILD_GUI=ON
 ```
 
-## 3. Build
+## 4. Build
 
 ```powershell
 cmake --build build/win-release --config Release --target coordmotion_gui
 ```
 
-The executable will be generated at:
+## 5. Run
+
+The executable is generated at:
 
 ```text
 bin/Release/coordmotion_gui.exe
 ```
-
-Required runtime DLLs are copied next to the executable automatically after build.
 
 ## License
 
